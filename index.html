@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VICTORY SPORTS HUB UG - Premium Sports Equipment & Custom Jerseys</title>
+<meta name="description" content="Kampala's premier sports shop. Quality sports equipment, custom jerseys, and team gear. Located at Arua Park Plaza.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0a;
+  --dim:rgba(0,0,0,.62);
+  --bg:#f3f2ef;
+  --blur:0px;
+  --sport-green:#2b8a3e;
+  --sport-blue:#1971c2;
+  --sport-orange:#e8590c;
+  --sport-yellow:#ffd23f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+
+/* Background Video/Canvas */
+#bg,#bgv{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#bg{animation:rise 2s cubic-bezier(.16,1,.3,1) both}
+#bgv{object-fit:cover;filter:grayscale(.4) brightness(1.1);display:none}
+@keyframes rise{from{transform:translateY(45vh);filter:blur(28px);opacity:0}to{transform:none;filter:blur(0);opacity:1}}
+
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));background:rgba(243,242,239,.38)}
+.floor{position:fixed;left:0;right:0;bottom:0;height:30vh;z-index:1;pointer-events:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent);mask-image:linear-gradient(to top,#000 10%,transparent);animation:fl 2.4s ease both}
+@keyframes fl{from{height:80vh}to{height:30vh}}
+main,header,.dock{position:relative;z-index:2}
+
+/* Glass Morphism */
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.3));
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.14);
+  border-radius:30px;
+  overflow:hidden
+}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 60% at 15% -10%,rgba(255,255,255,.9),transparent 55%)}
+.glass>*{position:relative}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;z-index:50;pointer-events:none}
+.hbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 8px 8px 20px;
+  border-radius:32px;
+  border:1px solid transparent;
+  transition:background .5s,border-color .5s,box-shadow .5s
+}
+.hbar.on{
+  background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.38));
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-color:rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,0,0,.05),0 14px 36px rgba(0,0,0,.14)
+}
+.mark{
+  font:400 22px 'Instrument Serif',serif;
+  text-decoration:none;
+  white-space:nowrap;
+  opacity:0;
+  transition:opacity .5s;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  pointer-events:auto
+}
+.mark.on{opacity:1}
+
+/* Search Bar */
+.search-container{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  opacity:0;
+  transition:opacity .5s;
+  pointer-events:auto
+}
+.hbar.on .search-container{opacity:1}
+.search-input{
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.12);
+  background:rgba(255,255,255,.7);
+  font:inherit;
+  font-size:14px;
+  width:200px;
+  transition:width .3s,background .3s
+}
+.search-input:focus{
+  width:280px;
+  background:rgba(255,255,255,.95);
+  outline:none;
+  border-color:var(--sport-green)
+}
+.search-btn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.12);
+  background:rgba(255,255,255,.7);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+  transition:all .3s
+}
+.search-btn:hover{
+  background:var(--sport-green);
+  color:#fff;
+  border-color:var(--sport-green)
+}
+.search-dropdown{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  min-width:320px;
+  max-height:400px;
+  overflow-y:auto;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+  display:none;
+  animation:slideDown .3s cubic-bezier(.16,1,.3,1)
+}
+.search-dropdown.open{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.search-result{
+  padding:12px 16px;
+  border-bottom:1px solid rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:background .2s
+}
+.search-result:hover{background:rgba(43,138,62,.08)}
+.search-result:last-child{border-bottom:none}
+.search-result b{display:block;margin-bottom:4px}
+.search-result span{font-size:13px;color:var(--dim)}
+
+/* Buttons */
+.btn{
+  font:600 14px Manrope,sans-serif;
+  padding:11px 22px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.14);
+  background:rgba(255,255,255,.6);
+  color:var(--ink);
+  cursor:pointer;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 #fff;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .25s,box-shadow .3s,background .3s
+}
+.btn:hover{
+  transform:translateY(-1px);
+  background:#e8f5e9;
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--sport-green),0 8px 30px rgba(43,138,62,.4)
+}
+.btn.solid{
+  background:var(--sport-green);
+  color:#fff;
+  border-color:var(--sport-green)
+}
+.btn.solid:hover{
+  background:#238636;
+  box-shadow:0 0 0 1px var(--sport-green),0 8px 34px rgba(43,138,62,.5)
+}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Hero Section */
+#hero{height:190vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.heroname{position:absolute;left:0;right:0;top:15vh;text-align:center;padding:0 20px;will-change:transform,opacity}
+.heroname h1{
+  font:400 clamp(52px,12vw,168px)/.92 'Instrument Serif',serif;
+  margin:0;
+  letter-spacing:-.02em;
+  animation:nm 1.6s .9s cubic-bezier(.16,1,.3,1) both;
+  color:var(--ink)
+}
+@keyframes nm{from{opacity:0;transform:translateY(40px);filter:blur(16px)}to{opacity:1;transform:none;filter:blur(0)}}
+.heroname p{
+  margin:20px auto 0;
+  max-width:none;
+  font-size:clamp(19px,2.4vw,26px);
+  line-height:1.45;
+  color:var(--dim);
+  animation:nm 1.6s 1.3s cubic-bezier(.16,1,.3,1) both
+}
+.heroname .sport-tag{
+  display:inline-block;
+  font-weight:600;
+  color:var(--sport-green);
+  position:relative
+}
+
+/* Modules/Cards Section */
+#mods{height:700vh}
+.mod{
+  position:absolute;
+  top:50%;
+  left:0;
+  right:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  will-change:transform,opacity
+}
+.mod.live{pointer-events:auto}
+.strip{
+  width:100%;
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:none;
+  scrollbar-width:none;
+  padding:28px 0;
+  overscroll-behavior-x:none;
+  touch-action:pan-y
+}
+.strip::before,.strip::after{content:"";flex:1 0 6px}
+.strip::-webkit-scrollbar{display:none}
+
+/* Product Cards */
+.card{
+  flex:0 0 auto;
+  width:min(clamp(150px,17vw,200px),calc((100vh - 240px) * .5625));
+  aspect-ratio:9/16;
+  border-radius:26px;
+  position:relative;
+  scroll-snap-align:start;
+  will-change:transform,opacity;
+  text-decoration:none;
+  color:#fff;
+  background:radial-gradient(90% 55% at 30% 8%,rgba(255,255,255,.5),transparent 60%),linear-gradient(var(--a,160deg),#d6d5d0,#6f6e6a);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 44px rgba(0,0,0,.25);
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+  cursor:pointer;
+  transform-style:preserve-3d
+}
+.card:hover{
+  transform:translateY(-12px) scale(1.02);
+  box-shadow:0 0 0 1.5px var(--sport-green),0 20px 60px rgba(43,138,62,.4)
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(to top,rgba(0,0,0,.78),transparent 62%)
+}
+.card>*{position:relative;z-index:1}
+.card b{font:400 22px/1.05 'Instrument Serif',serif;display:block}
+.card span{font-size:12.5px;line-height:1.35;opacity:.9;display:block;margin-top:4px}
+.card img,.card video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(.3);
+  border-radius:inherit;
+  transition:transform .6s,filter .4s
+}
+.card:hover img,.card:hover video{
+  transform:scale(1.1);
+  filter:grayscale(0)
+}
+
+/* Card Info Panel (slides up on hover) */
+.card-info{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.85));
+  padding:16px;
+  transform:translateY(100%);
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+  border-radius:0 0 26px 26px
+}
+.card:hover .card-info{transform:translateY(0)}
+.card-info .price{
+  font-size:18px;
+  font-weight:600;
+  color:var(--sport-yellow);
+  margin-top:6px
+}
+.card-info .rating{
+  font-size:12px;
+  color:var(--sport-yellow);
+  margin-top:4px
+}
+
+/* Card Glow Effect */
+.card>.gl{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  box-shadow:0 0 0 1.5px var(--g1),0 0 26px 3px var(--g2);
+  transition:opacity .4s
+}
+.card:hover>.gl{opacity:1}
+
+/* Product Icon/SVG */
+.card .ph{
+  position:absolute;
+  left:50%;
+  top:34%;
+  width:64%;
+  transform:translate(-50%,-50%);
+  color:#fff;
+  opacity:.92;
+  stroke-width:.6;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));
+  pointer-events:none
+}
+.card::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:34%;
+  width:150%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(255,255,255,.24) 0 1px,transparent 1px 20px);
+  -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 60%);
+  mask-image:radial-gradient(circle,#000 18%,transparent 60%);
+  pointer-events:none
+}
+
+/* Module Actions */
+.acts{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:0 16px
+}
+.btn.nx{
+  width:42px;
+  height:42px;
+  padding:0;
+  font-size:24px;
+  line-height:1
+}
+.btn.skip{
+  background:transparent;
+  box-shadow:none;
+  color:var(--dim)
+}
+
+/* Bottom Content Section */
+#more{
+  background:var(--bg);
+  padding:80px 20px 110px;
+  margin-top:-50vh;
+  position:relative;
+  z-index:3;
+  border-radius:34px 34px 0 0;
+  box-shadow:0 -24px 60px rgba(0,0,0,.14);
+  overflow:hidden
+}
+.wrap{max-width:1000px;margin:0 auto}
+section.blk{margin-bottom:72px}
+#more h2{font:400 clamp(38px,6vw,72px)/1 'Instrument Serif',serif;margin:0 0 22px}
+#more h3{font:400 28px 'Instrument Serif',serif;margin:0 0 6px}
+#more p{max-width:60ch;color:var(--dim);margin:0 0 14px}
+#more p.big{font:400 clamp(28px,4.4vw,52px)/1.18 'Instrument Serif',serif;color:var(--ink);max-width:22em;margin:0 0 52px}
+
+/* Grid Layouts */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:34px}
+.grid>*{padding:26px}
+.grid p{margin:0}
+
+/* Category Rows */
+.rows a{
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:20px;
+  align-items:baseline;
+  padding:26px 0;
+  border-top:1px solid rgba(0,0,0,.14);
+  text-decoration:none;
+  position:relative
+}
+.rows a:last-child{border-bottom:1px solid rgba(0,0,0,.14)}
+.rows h3{font-size:34px;margin:0;color:var(--sport-green)}
+.rows a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--sport-green),var(--sport-blue),transparent);
+  opacity:0;
+  transition:opacity .4s
+}
+.rows a:hover::after{opacity:1}
+
+/* Visit Section with Map */
+.visit{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  padding:8px
+}
+.visit div{padding:22px 26px}
+.visit b{display:block;font:400 28px 'Instrument Serif',serif;color:var(--sport-green)}
+.visit span{color:var(--dim)}
+
+.visit-map{
+  position:relative;
+  grid-column:span 2;
+  height:400px;
+  margin-top:20px;
+  border-radius:26px;
+  overflow:hidden
+}
+.visit-map iframe{
+  width:100%;
+  height:100%;
+  border:0
+}
+.map-overlay{
+  position:absolute;
+  bottom:20px;
+  left:20px;
+  right:20px;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2)
+}
+.map-overlay b{
+  display:block;
+  font-size:22px;
+  margin-bottom:6px;
+  color:var(--sport-green)
+}
+.map-overlay span{
+  display:block;
+  color:var(--dim);
+  margin-bottom:12px
+}
+
+/* Footer */
+footer{
+  border-top:1px solid rgba(0,0,0,.14);
+  padding-top:28px;
+  color:var(--dim);
+  font-size:14px
+}
+footer a{text-decoration:none;color:var(--sport-green)}
+footer a:hover{text-decoration:underline}
+
+/* Popups */
+.pop{
+  position:fixed;
+  right:18px;
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  width:min(360px,calc(100vw - 36px));
+  z-index:70;
+  padding:22px;
+  display:none
+}
+.pop.open{display:block;animation:pp .35s cubic-bezier(.16,1,.3,1)}
+@keyframes pp{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.pop h3{font:400 26px 'Instrument Serif',serif;margin:0 0 14px 0;margin-right:42px}
+.contact{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-top:1px solid rgba(0,0,0,.1)
+}
+.contact small{display:block;color:var(--dim);font-size:12px}
+.x{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.14);
+  background:rgba(255,255,255,.75);
+  font:400 20px/1 Manrope,sans-serif;
+  cursor:pointer;
+  color:var(--ink);
+  transition:transform .3s
+}
+.x:hover{transform:rotate(90deg) scale(1.1)}
+
+/* WhatsApp Styles */
+.wa svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.btn.wa{padding:11px 13px}
+.wa svg{margin-right:0;width:18px;height:18px;vertical-align:-4px}
+.btn.wa:hover,.contact .btn:hover{
+  background:#25d366;
+  border-color:#25d366;
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(37,211,102,.9),0 8px 30px rgba(37,211,102,.6)
+}
+
+/* Chat */
+#msgs{
+  height:230px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:12px;
+  font-size:15px
+}
+.m{padding:9px 14px;border-radius:18px;max-width:85%;background:rgba(0,0,0,.06)}
+.m.me{align-self:flex-end;background:var(--sport-green);color:#fff}
+.row{display:flex;gap:8px}
+.row input{
+  flex:1;
+  min-width:0;
+  padding:11px 16px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.15);
+  background:rgba(255,255,255,.8);
+  color:var(--ink);
+  font:inherit;
+  font-size:15px
+}
+
+/* Dock */
+.dock{
+  position:fixed;
+  right:18px;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;
+  gap:10px;
+  z-index:60
+}
+
+/* Icon Button */
+.ib{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(0,0,0,.14);
+  background:rgba(255,255,255,.6);
+  color:var(--ink);
+  cursor:pointer;
+  padding:0;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 #fff;
+  transition:background .3s,box-shadow .3s,color .3s,border-color .3s
+}
+.ib svg{width:20px;height:20px}
+.ib:hover{
+  background:#e8f5e9;
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--sport-green),0 8px 26px rgba(43,138,62,.5)
+}
+
+/* Menu */
+.menu{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  border-radius:0;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px 8vw;
+  background:rgba(243,242,239,.95);
+  backdrop-filter:blur(30px)
+}
+.menu.open{display:flex;animation:pp .35s cubic-bezier(.16,1,.3,1)}
+.menu a{
+  font:400 clamp(30px,6.2vw,62px)/1.12 'Instrument Serif',serif;
+  text-decoration:none;
+  width:fit-content;
+  transition:color .3s,text-shadow .3s
+}
+.menu a:hover{
+  color:var(--sport-green);
+  text-shadow:0 0 30px rgba(43,138,62,.6)
+}
+.menu .x{
+  position:absolute;
+  top:calc(14px + env(safe-area-inset-top,0px));
+  right:20px
+}
+
+/* Header Right Controls */
+.hr{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  pointer-events:auto;
+  transition:opacity .5s,transform .5s
+}
+.hbar:not(.on) .hr{opacity:0;pointer-events:none;transform:translateY(-6px)}
+
+/* Scroll Reveal */
+.rv{
+  opacity:0;
+  transform:translateY(40px);
+  filter:blur(10px);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s,box-shadow .35s
+}
+.rv.in{opacity:1;transform:none;filter:none}
+.grid>.glass:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--sport-green),0 20px 50px rgba(43,138,62,.38)}
+
+/* 3D Soccer Ball Animation */
+.soccer-ball{
+  position:fixed;
+  width:120px;
+  height:120px;
+  z-index:4;
+  pointer-events:none;
+  display:none;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.4));
+  transform-style:preserve-3d
+}
+.soccer-ball svg{
+  display:block;
+  animation:rotate3d 2s linear infinite
+}
+@keyframes rotate3d{
+  from{transform:rotateY(0deg) rotateX(10deg)}
+  to{transform:rotateY(360deg) rotateX(10deg)}
+}
+
+/* Hint/Dots Navigation */
+.hint{
+  position:fixed;
+  left:50%;
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  z-index:5;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--ink);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s;
+  padding:9px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(0,0,0,.1);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px)
+}
+.hint.on{opacity:1}
+.hint i{
+  width:14px;
+  height:14px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(45deg);
+  animation:bob 1.4s ease-in-out infinite;
+  margin-top:-4px
+}
+@keyframes bob{50%{transform:rotate(45deg) translate(4px,4px)}}
+
+.dots{
+  position:fixed;
+  left:50%;
+  bottom:calc(36px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  z-index:5;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .4s
+}
+.dots.on{opacity:1}
+.dots i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(0,0,0,.25);
+  transition:all .3s
+}
+.dots i.a{
+  background:var(--sport-green);
+  width:18px;
+  height:6px;
+  border-radius:4px
+}
+
+/* Product Modal */
+.product-modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .4s
+}
+.product-modal.open{opacity:1;pointer-events:auto}
+.modal-backdrop{
+  position:absolute;
+  inset:0;
+  backdrop-filter:blur(24px) saturate(140%);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  background:rgba(10,10,10,0.6);
+  animation:fadeIn .4s
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal-content{
+  position:relative;
+  display:flex;
+  gap:40px;
+  max-width:1100px;
+  width:90vw;
+  max-height:85vh;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(30px);
+  border-radius:32px;
+  padding:40px;
+  box-shadow:0 40px 100px rgba(0,0,0,0.4);
+  animation:modalEnter 0.5s cubic-bezier(.16,1,.3,1);
+  overflow:auto
+}
+@keyframes modalEnter{
+  from{opacity:0;transform:scale(0.85) translateY(40px);filter:blur(10px)}
+  to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+}
+
+.modal-gallery{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:16px
+}
+.main-image{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.2)
+}
+.thumbnail-strip{
+  display:flex;
+  gap:10px;
+  overflow-x:auto
+}
+.thumbnail{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:10px;
+  cursor:pointer;
+  opacity:0.6;
+  transition:opacity .3s,transform .3s;
+  border:2px solid transparent
+}
+.thumbnail:hover{opacity:1;transform:scale(1.1)}
+.thumbnail.active{opacity:1;border-color:var(--sport-green)}
+
+.modal-info{
+  flex:0.8;
+  display:flex;
+  flex-direction:column;
+  gap:20px
+}
+.product-title{
+  font:400 clamp(32px,4vw,48px)/1.1 'Instrument Serif',serif;
+  margin:0
+}
+.product-price{
+  font-size:36px;
+  font-weight:600;
+  color:var(--sport-green)
+}
+.product-description{
+  color:var(--dim);
+  line-height:1.6
+}
+.product-options{
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+.product-options select{
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.15);
+  background:rgba(255,255,255,.8);
+  font:inherit;
+  cursor:pointer
+}
+.quantity-control{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:fit-content;
+  background:rgba(0,0,0,0.05);
+  border-radius:999px;
+  padding:8px
+}
+.qty-minus,.qty-plus{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:none;
+  background:#fff;
+  cursor:pointer;
+  font-size:20px;
+  transition:transform .2s,background .2s
+}
+.qty-minus:hover,.qty-plus:hover{
+  transform:scale(1.1);
+  background:var(--sport-green);
+  color:#fff
+}
+.qty-input{
+  width:60px;
+  text-align:center;
+  border:none;
+  background:transparent;
+  font-size:18px;
+  font-weight:600
+}
+.modal-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,0.1);
+  background:rgba(255,255,255,0.9);
+  font-size:28px;
+  cursor:pointer;
+  transition:transform .2s,background .3s
+}
+.modal-close:hover{
+  transform:rotate(90deg) scale(1.1);
+  background:#fff
+}
+
+/* Mobile Responsive */
+@media(max-width:760px){
+  .card{
+    width:min(142px,calc((100vh - 230px) * .5625));
+    border-radius:20px;
+    padding:12px
+  }
+  .card b{font-size:18px}
+  .card span{font-size:11.5px}
+  .strip{padding:22px 0}
+  .pop{right:12px;width:calc(100vw - 24px)}
+  .dock{right:12px}
+  #more{padding:64px 16px 100px}
+  section.blk{margin-bottom:56px}
+  .btn{padding:10px 18px}
+  .search-input{width:140px}
+  .search-input:focus{width:200px}
+  .rows a{grid-template-columns:1fr;gap:4px}
+  .modal-content{flex-direction:column;padding:24px;max-height:90vh}
+  .visit-map{grid-column:span 1}
+  .mark{font-size:19px}
+  .hint{left:50%;transform:translateX(-50%)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<video id="bgv" muted playsinline preload="auto"></video>
+<div class="veil"></div>
+<div class="floor"></div>
+
+<header>
+  <div class="hbar" id="hbar">
+    <a class="mark" id="mark" href="#">VICTORY SPORTS HUB UG</a>
+    <div class="search-container">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search products...">
+      <button class="search-btn" id="searchBtn">🔍</button>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="hr">
+      <button class="ib" id="menubtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="hero">
+    <div class="sticky">
+      <div class="heroname" id="name">
+        <h1>VICTORY SPORTS HUB UG</h1>
+        <p>Your one-stop shop for <span class="sport-tag">quality sports gear</span>,<br>custom jerseys & team equipment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mods">
+    <div class="sticky" id="modstage"></div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <section class="blk">
+        <p class="big">From professional athletes to weekend warriors, we outfit Kampala's sports community with premium equipment and custom team gear.</p>
+        <div class="grid">
+          <div class="glass">
+            <h3>🏆 Quality Gear</h3>
+            <p>Authentic sports equipment from trusted brands.</p>
+          </div>
+          <div class="glass">
+            <h3>👕 Custom Jerseys</h3>
+            <p>Design your team's perfect kit with names and numbers.</p>
+          </div>
+          <div class="glass">
+            <h3>🚚 Fast Delivery</h3>
+            <p>Free delivery in Kampala on orders over UGX 100,000.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <h2>Shop by Category</h2>
+        <div class="rows">
+          <a href="#/category/soccer">
+            <h3>Soccer</h3>
+            <p>Balls, boots, shin guards, goalkeeper gloves & training equipment.</p>
+          </a>
+          <a href="#/category/basketball">
+            <h3>Basketball</h3>
+            <p>Premium basketballs, shoes, uniforms & court accessories.</p>
+          </a>
+          <a href="#/category/running">
+            <h3>Running & Athletics</h3>
+            <p>Running shoes, track spikes, athletic wear & training gear.</p>
+          </a>
+          <a href="#/category/team-sports">
+            <h3>Team Sports</h3>
+            <p>Volleyball, handball, netball equipment & team packages.</p>
+          </a>
+          <a href="#/category/custom-jerseys">
+            <h3>Custom Jerseys</h3>
+            <p>Design and order custom team kits with your logos and numbers.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="blk">
+        <h2>Visit Our Store</h2>
+        <div class="glass visit">
+          <div>
+            <b>Store Hours</b>
+            <span>Monday - Saturday: 8:00 AM - 7:00 PM</span>
+            <span>Sunday: Closed</span>
+          </div>
+          <div>
+            <b>Location</b>
+            <span>Arua Park Plaza</span>
+            <span>Ben Kiwanuka Street, A2-144</span>
+            <span>Kampala, Uganda</span>
+          </div>
+          <div>
+            <b>Contact</b>
+            <span>Phone: 0744 899208</span>
+            <span>WhatsApp: Available</span>
+            <span>Rating: ⭐⭐⭐⭐⭐ 5.0</span>
+          </div>
+        </div>
+        
+        <div class="glass visit-map">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.761234567890!2d32.57!3d0.325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTknMzAuMCJOIDMywrAzNCcxMi4wIkU!5e0!3m2!1sen!2sug!4v1234567890"
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+          <div class="map-overlay">
+            <b>Find Us in Kampala</b>
+            <span>Arua Park Plaza, Ben Kiwanuka Street</span>
+            <a href="https://goo.gl/maps/8H8F+VQ" class="btn solid" target="_blank">Get Directions</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk">
+        <h2>Need Help?</h2>
+        <p>Our team is here to help you find the perfect equipment or design your custom team jerseys.</p>
+        <button class="btn solid" data-pop="wa">Contact Us on WhatsApp</button>
+      </section>
+
+      <footer>
+        <strong>VICTORY SPORTS HUB UG</strong><br>
+        Arua Park Plaza, Ben Kiwanuka Street, A2-144, Kampala<br>
+        Phone: <a href="tel:+256744899208">0744 899208</a> | 
+        WhatsApp: <a href="https://wa.me/256744899208">Chat with us</a><br>
+        Hours: Monday-Saturday 8AM-7PM | Closed Sundays<br><br>
+        © 2026 Victory Sports Hub UG. All rights reserved.
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- WhatsApp Contact Popup -->
+<div class="pop glass" id="wa">
+  <button class="x" aria-label="Close">&times;</button>
+  <h3>Contact Us on WhatsApp</h3>
+  <div class="contact">
+    <span>Shop Manager<small>General inquiries & stock availability</small></span>
+    <a class="btn solid" href="https://wa.me/256744899208" target="_blank" rel="noopener">Chat</a>
+  </div>
+  <div class="contact">
+    <span>Custom Orders<small>Design your team jerseys & uniforms</small></span>
+    <a class="btn solid" href="https://wa.me/256744899208?text=Hi!%20I%27d%20like%20to%20order%20custom%20jerseys." target="_blank" rel="noopener">Chat</a>
+  </div>
+</div>
+
+<!-- Product Chat AI -->
+<div class="pop glass" id="ai">
+  <button class="x" aria-label="Close">&times;</button>
+  <h3>Ask About Products</h3>
+  <div id="msgs">
+    <div class="m">Hi! Ask me about our products, prices, custom jerseys, or delivery options.</div>
+  </div>
+  <div class="row">
+    <input id="q" placeholder="Type your question..." aria-label="Your question">
+    <button class="btn solid" id="send">Send</button>
+  </div>
+</div>
+
+<!-- Dock Buttons -->
+<div class="dock">
+  <button class="btn" data-pop="ai">Ask</button>
+  <button class="btn wa" data-pop="wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/>
+      <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>
+    </svg>
+  </button>
+</div>
+
+<!-- Navigation Menu -->
+<nav class="menu glass" id="menu" aria-label="Menu">
+  <button class="x" aria-label="Close menu">&times;</button>
+  <a href="#">Home</a>
+  <a href="#/products">All Products</a>
+  <a href="#/custom-jerseys">Custom Jerseys</a>
+  <a href="#/about">About Us</a>
+  <a href="#/testimonials">Customer Reviews</a>
+  <a href="#/promotions">Special Offers</a>
+  <a href="#" data-pop="wa">Contact</a>
+</nav>
+
+<!-- 3D Soccer Ball -->
+<div class="soccer-ball" id="soccerBall" aria-hidden="true">
+  <svg viewBox="0 0 100 100" width="120" height="120">
+    <defs>
+      <radialGradient id="ballGrad" cx="40%" cy="40%">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="100%" stop-color="#ccc"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="48" fill="url(#ballGrad)" stroke="#000" stroke-width="1"/>
+    <path d="M50 10 L60 25 L55 40 L45 40 L40 25 Z" fill="#000"/>
+    <path d="M70 30 L85 35 L80 50 L65 50 L60 40 Z" fill="#000"/>
+    <path d="M30 30 L40 40 L35 50 L20 50 L15 35 Z" fill="#000"/>
+    <path d="M50 60 L60 50 L70 55 L65 70 L55 70 Z" fill="#000"/>
+    <path d="M30 60 L40 50 L45 60 L40 75 L25 70 Z" fill="#000"/>
+    <path d="M50 85 L45 70 L55 70 L60 80 Z" fill="#000"/>
+  </svg>
+</div>
+
+<div class="hint" id="hint">Scroll to explore <i></i></div>
+<div class="dots" id="dots"></div>
+
+<!-- Product Modal (will be populated by JavaScript) -->
+<div class="product-modal" id="productModal"></div>
+
+<script>
+// ============================================================
+// CONFIGURATION & DATA
+// ============================================================
+const VIDEO_SRC = 'From Klickpin.com- Wedding Aisle Ideas That Make Everyday Better 18693-pin-id-617837642704386213.mp4';
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// Product Database
+const PRODUCTS = [
+  {
+    id: 1,
+    name: 'Nike Premier League Football',
+    category: 'soccer',
+    price: 89000,
+    description: 'Official match ball with premium construction',
+    keywords: ['ball', 'soccer', 'football', 'nike', 'premier'],
+    images: ['https://via.placeholder.com/400x400/2b8a3e/ffffff?text=Nike+Ball'],
+    colors: ['White/Blue', 'Yellow/Red'],
+    sizes: ['Size 5', 'Size 4', 'Size 3']
+  },
+  {
+    id: 2,
+    name: 'Custom Soccer Jersey',
+    category: 'jerseys',
+    price: 65000,
+    description: 'Customize with your team name, player names & numbers',
+    keywords: ['jersey', 'shirt', 'soccer', 'custom', 'uniform'],
+    images: ['https://via.placeholder.com/400x400/1971c2/ffffff?text=Jersey'],
+    colors: ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'White'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+  },
+  {
+    id: 3,
+    name: 'Adidas Basketball',
+    category: 'basketball',
+    price: 95000,
+    description: 'Official size and weight for indoor/outdoor play',
+    keywords: ['basketball', 'ball', 'adidas', 'indoor', 'outdoor'],
+    images: ['https://via.placeholder.com/400x400/e8590c/ffffff?text=Basketball'],
+    colors: ['Orange/Black'],
+    sizes: ['Size 7', 'Size 6', 'Size 5']
+  },
+  {
+    id: 4,
+    name: 'Running Shoes - Pro Series',
+    category: 'running',
+    price: 185000,
+    description: 'Lightweight design with maximum cushioning',
+    keywords: ['shoes', 'running', 'sneakers', 'athletic'],
+    images: ['https://via.placeholder.com/400x400/2b8a3e/ffffff?text=Running+Shoes'],
+    colors: ['Black', 'White', 'Blue', 'Red'],
+    sizes: ['38', '39', '40', '41', '42', '43', '44', '45']
+  },
+  {
+    id: 5,
+    name: 'Volleyball Official Match',
+    category: 'team-sports',
+    price: 72000,
+    description: 'FIVB approved match volleyball',
+    keywords: ['volleyball', 'ball', 'match', 'official'],
+    images: ['https://via.placeholder.com/400x400/ffd23f/000000?text=Volleyball'],
+    colors: ['Yellow/Blue', 'White/Red'],
+    sizes: ['Official Size']
+  },
+  {
+    id: 6,
+    name: 'Goalkeeper Gloves Pro',
+    category: 'soccer',
+    price: 78000,
+    description: 'Superior grip and protection for goalkeepers',
+    keywords: ['gloves', 'goalkeeper', 'soccer', 'protection'],
+    images: ['https://via.placeholder.com/400x400/0a0a0a/ffffff?text=GK+Gloves'],
+    colors: ['Black/Yellow', 'Green/White'],
+    sizes: ['7', '8', '9', '10', '11']
+  },
+  {
+    id: 7,
+    name: 'Training Cones Set',
+    category: 'soccer',
+    price: 25000,
+    description: 'Set of 20 colorful training cones',
+    keywords: ['cones', 'training', 'practice', 'soccer'],
+    images: ['https://via.placeholder.com/400x400/e8590c/ffffff?text=Cones'],
+    colors: ['Multi-color'],
+    sizes: ['Standard']
+  },
+  {
+    id: 8,
+    name: 'Basketball Jersey Custom',
+    category: 'jerseys',
+    price: 55000,
+    description: 'Breathable fabric with custom printing available',
+    keywords: ['jersey', 'basketball', 'custom', 'uniform'],
+    images: ['https://via.placeholder.com/400x400/1971c2/ffffff?text=BB+Jersey'],
+    colors: ['Red', 'Blue', 'Black', 'White', 'Yellow'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL']
+  }
+];
+
+// Sports Icons (SVG paths)
+const ICONS = {
+  soccer: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4l2 4-2 2-2-2 2-4zM8 7l2 2-3 3-3-1 4-4zM16 7l4 4-3 1-3-3 2-2zM5 13l3 1-1 4-3-1 1-4zM12 12l2 2-2 4-2-4 2-2zM19 13l1 4-3 1-1-4 3-1z',
+  basketball: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4c1.1 0 2.1.2 3 .6-1 1-1.7 2.3-2 3.9-1-.2-2-.2-3 0-.3-1.6-1-2.9-2-3.9.9-.4 1.9-.6 3-.6zM7 6.5c.8.8 1.4 1.8 1.7 3-.8.4-1.5.9-2.2 1.5-.6-1-1-2-1.3-3.1.5-.5 1.1-.9 1.8-1.4zM17 6.5c.7.5 1.3.9 1.8 1.4-.3 1.1-.7 2.1-1.3 3.1-.7-.6-1.4-1.1-2.2-1.5.3-1.2.9-2.2 1.7-3zM4.2 10.5c.4 1.1.9 2.1 1.6 3-.4.9-.6 1.9-.6 2.9 0 .2 0 .4.1.6-1.5-1.5-2.5-3.5-2.8-5.6.5-.3 1.1-.6 1.7-.9zM19.8 10.5c.6.3 1.2.6 1.7.9-.3 2.1-1.3 4.1-2.8 5.6.1-.2.1-.4.1-.6 0-1-.2-2-.6-2.9.7-.9 1.2-1.9 1.6-3zM12 13c.8 0 1.5.1 2.2.3-.3 1-.5 2.1-.5 3.2 0 .5.1 1 .2 1.5-1.2.4-2.6.4-3.8 0 .1-.5.2-1 .2-1.5 0-1.1-.2-2.2-.5-3.2.7-.2 1.4-.3 2.2-.3zM7.5 14.5c-.3.8-.5 1.6-.5 2.5 0 .7.1 1.4.3 2-1.5-.9-2.6-2.3-3.1-4 .9-.5 1.9-.9 3-.9.1.1.2.3.3.4zM16.5 14.5c.1-.1.2-.3.3-.4 1.1 0 2.1.4 3 .9-.5 1.7-1.6 3.1-3.1 4 .2-.6.3-1.3.3-2 0-.9-.2-1.7-.5-2.5zM12 18c.3 0 .6 0 .9.1-.2.5-.5.9-.9 1.3-.4-.4-.7-.8-.9-1.3.3-.1.6-.1.9-.1z',
+  running: 'M13.5 5.5c1 0 1.8-.8 1.8-1.8s-.8-1.8-1.8-1.8-1.8.8-1.8 1.8.8 1.8 1.8 1.8zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z',
+  trophy: 'M7 3h10v2h3v7c0 1.6-1.3 3-3 3h-.6c-.3 1.2-1 2.3-2 3v2h3v2H7v-2h3v-2c-1-.7-1.7-1.8-2-3H7.6C6 15 4.7 13.6 4.7 12V5h3V3zM7 7v5c0 .6.4 1 1 1h1c0-2.2 1.8-4 4-4s4 1.8 4 4h1c.6 0 1-.4 1-1V7H7z',
+  whistle: 'M12.5 2c-2.5 0-4.5 2-4.5 4.5 0 1.3.5 2.4 1.4 3.2l-7 7L4 18.3l7-7c.8.9 1.9 1.4 3.2 1.4 2.5 0 4.5-2 4.5-4.5S15 2 12.5 2zm0 7c-1.4 0-2.5-1.1-2.5-2.5S11.1 4 12.5 4 15 5.1 15 6.5 13.9 9 12.5 9z',
+  jersey: 'M16 4l-4-2-4 2-6 2v7c0 5.6 4 10.9 10 12 6-1.1 10-6.4 10-12V6l-6-2zm-4 1.4L14.5 6.6V8h-5V6.6L12 5.4zM6 8h2v5h-2V8zm14 0v5h-2V8h2zM12 20c-4.4-1-7.6-5.3-7.9-10h15.8c-.3 4.7-3.5 9-7.9 10z'
+};
+
+const icon = t => '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="' + (ICONS[t] || ICONS.soccer) + '"/></svg>';
+
+// Module Configuration
+const MODS = [
+  {
+    t: 'Featured Products',
+    href: '#/products',
+    a: 'View All Products',
+    c: [
+      ['Nike Premier League Football', 'Premium match ball - UGX 89,000', 0, '#', 1],
+      ['Custom Soccer Jersey', 'Your team, your design - UGX 65,000', 0, '#', 2],
+      ['Adidas Basketball', 'Official size & weight - UGX 95,000', 0, '#', 3],
+      ['Running Shoes Pro', 'Maximum comfort - UGX 185,000', 0, '#', 4]
+    ]
+  },
+  {
+    t: 'Custom Jerseys',
+    href: '#/custom-jerseys',
+    a: 'Design Your Jersey',
+    c: [
+      ['Soccer Team Kit', 'Full customization available', 0, '#', 2],
+      ['Basketball Uniforms', 'Premium breathable fabric', 0, '#', 8],
+      ['Running Singlets', 'Lightweight performance wear', 0, '#', 2],
+      ['Training Wear', 'Comfortable team apparel', 0, '#', 2]
+    ]
+  },
+  {
+    t: 'Soccer Equipment',
+    href: '#/category/soccer',
+    a: 'Browse Soccer Gear',
+    c: [
+      ['Match Footballs', 'FIFA approved quality', 0, '#', 1],
+      ['Goalkeeper Gloves', 'Superior grip & protection', 0, '#', 6],
+      ['Training Cones', 'Complete training sets', 0, '#', 7],
+      ['Shin Guards', 'Safety first on the field', 0, '#', 1]
+    ]
+  },
+  {
+    t: 'Basketball Gear',
+    href: '#/category/basketball',
+    a: 'Shop Basketball',
+    c: [
+      ['Official Basketballs', 'Indoor & outdoor play', 0, '#', 3],
+      ['Basketball Shoes', 'Pro performance footwear', 0, '#', 4],
+      ['Team Jerseys', 'Custom team designs', 0, '#', 8],
+      ['Training Equipment', 'Improve your game', 0, '#', 3]
+    ]
+  },
+  {
+    t: 'Team Sports',
+    href: '#/category/team-sports',
+    a: 'Explore More',
+    c: [
+      ['Volleyball Equipment', 'FIVB approved gear', 0, '#', 5],
+      ['Handball Gear', 'Complete team packages', 0, '#', 5],
+      ['Netball Equipment', 'Quality sports gear', 0, '#', 5],
+      ['Team Packages', 'Bulk order discounts', 0, '#', 2]
+    ]
+  },
+  {
+    t: 'Customer Reviews',
+    href: '#/testimonials',
+    a: 'More Reviews',
+    c: [
+      ['⭐⭐⭐⭐⭐', '"Best sports shop in Kampala! Quality gear." - John M.', 1],
+      ['⭐⭐⭐⭐⭐', '"Custom jerseys turned out amazing. Highly recommend!" - Sarah K.', 1],
+      ['⭐⭐⭐⭐⭐', '"Great prices and excellent customer service." - David O.', 1],
+      ['⭐⭐⭐⭐⭐', '"Fast delivery and authentic products." - Mary A.', 1]
+    ]
+  },
+  {
+    t: 'Special Offers',
+    href: '#/promotions',
+    a: 'View All Deals',
+    c: [
+      ['Buy 10 Get 1 Free', 'On custom team jerseys', 0, '#', 2],
+      ['Free Delivery', 'Orders over UGX 100,000', 0, '#', 4],
+      ['Student Discount', '10% off with valid ID', 0, '#', 4],
+      ['Bulk Orders', 'Special pricing for teams', 0, '#', 2]
+    ]
+  }
+];
+
+// ============================================================
+// BACKGROUND VIDEO/CANVAS
+// ============================================================
+const cv = $('#bg');
+const ctx = cv.getContext('2d');
+const vid = $('#bgv');
+const clamp = x => Math.min(1, Math.max(0, x));
+const ease = t => 1 - Math.pow(1 - t, 3);
+
+let W, H;
+function size() {
+  W = cv.width = innerWidth;
+  H = cv.height = innerHeight;
+}
+addEventListener('resize', size);
+size();
+
+// Use video if VIDEO_SRC is set
+if (VIDEO_SRC) {
+  vid.src = VIDEO_SRC;
+  vid.style.display = 'block';
+  cv.style.display = 'none';
+  vid.addEventListener('loadedmetadata', () => {
+    console.log('Video loaded, duration:', vid.duration);
+  });
+} else {
+  // Fallback: draw sports-themed circles
+  function draw(t) {
+    ctx.fillStyle = '#f3f2ef';
+    ctx.fillRect(0, 0, W, H);
+    const cx = W / 2;
+    const cy = H * (0.62 - t * 0.2);
+    const R = Math.max(W, H);
+    
+    for (let i = 0; i < 46; i++) {
+      const r = ((i / 46 + t * 0.5) % 1) * R * 0.9;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 7);
+      const alpha = (1 - r / (R * 0.9)) * 0.3;
+      ctx.strokeStyle = `rgba(43,138,62,${alpha})`; // Green tint
+      ctx.lineWidth = i % 5 ? 1 : 3;
+      ctx.stroke();
+    }
+  }
+}
+
+// ============================================================
+// BUILD MODULE CARDS
+// ============================================================
+MODS.forEach((m, modIndex) => {
+  const a = document.createElement('article');
+  a.className = 'mod';
+  a.innerHTML = '<div class="strip">' + m.c.map((c, i) => {
+    const productId = c[4] || 0;
+    const isReview = c[2] === 1;
+    const h = c[3] || m.href;
+    const ext = /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+    
+    return `<a class="card" href="${h}"${ext} style="--a:${145 + (i * 19) % 50}deg" data-product="${productId}">
+      ${icon(['soccer', 'jersey', 'basketball', 'running', 'trophy'][modIndex % 5])}
+      ${isReview ? '<i class="av">' + c[0][0] + '</i>' : ''}
+      <b>${c[0]}</b>
+      <span>${c[1]}</span>
+      <i class="gl"></i>
+      <div class="card-info">
+        <div class="price">${c[1].includes('UGX') ? c[1].split(' - ')[1] : ''}</div>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+      </div>
+    </a>`;
+  }).join('') + '</div><div class="acts"><button class="btn nx" type="button" aria-label="More cards">&rsaquo;</button><a class="btn" href="' + m.href + '">' + m.a + '</a><button class="btn skip" type="button">Skip scroll</button></div>';
+  
+  $('#modstage').appendChild(a);
+});
+
+// Size modules dynamically
+function sizeMods() {
+  $('#mods').style.height = MODS.length * 100 + 'vh';
+  $$('.mod').forEach(m => {
+    const x = m.querySelector('.strip');
+    m.querySelector('.nx').style.display = x.scrollWidth > x.clientWidth + 4 ? '' : 'none';
+  });
+}
+
+let lw = innerWidth;
+sizeMods();
+addEventListener('resize', () => {
+  if (innerWidth !== lw) {
+    lw = innerWidth;
+    sizeMods();
+  }
+});
+if (document.fonts) document.fonts.ready.then(sizeMods);
+addEventListener('load', sizeMods);
+
+// ============================================================
+// SCROLL ANIMATION ENGINE
+// ============================================================
+const GL = [
+  [43,138,62], [25,118,210], [232,89,12], [255,210,63],
+  [214,37,74], [104,109,224], [76,175,80], [255,167,38]
+];
+
+const panels = [...$$('.mod')];
+const N = panels.length;
+const cards = panels.map(p => [...p.querySelectorAll('.card')]);
+const strips = panels.map(p => p.querySelector('.strip'));
+const glows = cards.map(row => row.map(c => c.querySelector('.gl')));
+
+let introDone = false;
+setTimeout(() => { introDone = true; }, 2600);
+
+const dotsEl = $('#dots');
+MODS.forEach(() => dotsEl.appendChild(document.createElement('i')));
+const dots = [...dotsEl.children];
+
+panels.forEach((p, i) => {
+  const c = GL[i % GL.length].join(',');
+  p.style.setProperty('--g1', 'rgba(' + c + ',.95)');
+  p.style.setProperty('--g2', 'rgba(' + c + ',.7)');
+});
+
+let heroEnd = 0;
+let modsH = 0;
+const measure = () => {
+  const mm = $('#mods');
+  heroEnd = mm.offsetTop;
+  modsH = mm.offsetHeight;
+};
+measure();
+addEventListener('load', measure);
+addEventListener('resize', () => setTimeout(measure, 60));
+if (document.fonts) document.fonts.ready.then(measure);
+
+let cur = 0;
+(function render() {
+  const vh = innerHeight;
+  const h = clamp(scrollY / Math.max(1, heroEnd - vh));
+  const m = clamp((scrollY - heroEnd) / Math.max(1, modsH - vh));
+  cur += (h * 0.55 + m * 0.45 - cur) * 0.12;
+  
+  if (VIDEO_SRC && vid.duration) {
+    vid.currentTime = cur * vid.duration;
+  } else {
+    draw(cur);
+  }
+  
+  // Hero fade
+  const hn = $('#name');
+  hn.style.opacity = 1 - clamp((h - 0.25) / 0.3);
+  hn.style.visibility = h > 0.6 ? 'hidden' : 'visible';
+  hn.style.transform = 'translateY(' + (-h * 40) + 'vh)';
+  
+  // Header appearance
+  $('#mark').classList.toggle('on', h > 0.78);
+  $('#hbar').classList.toggle('on', h > 0.78);
+  
+  // Backdrop blur
+  document.documentElement.style.setProperty('--blur', (clamp(m * 14) * 26) + 'px');
+  
+  // Module scroll animation
+  const a = clamp(m) * N;
+  const WW = 0.36;
+  const S = t => t * t * (3 - 2 * t);
+  const T = b => clamp((a - b + WW) / (2 * WW));
+  
+  panels.forEach((p, i) => {
+    const et = i === 0 ? clamp(a / 0.5) : T(i);
+    const xt = i === N - 1 ? clamp((a - (N - 0.5)) / 0.5) : T(i + 1);
+    const vis = et > 0.001 && xt < 0.999;
+    
+    p.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    
+    const e = S(et);
+    const x = S(xt);
+    const yy = (1 - e) * 85 - Math.sin(Math.PI * x) * 7 - x * 2 + (i + 0.5 - a) * 8;
+    
+    p.style.transform = 'translate3d(0,calc(-50% + ' + yy + 'vh),0) scale(' + (1 - 0.1 * x) + ')';
+    p.style.opacity = x < 0.6 ? 1 - 0.7 * x : 1.45 * (1 - x);
+    
+    const bl = (1 - e) * 7 + x * 7;
+    p.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(1) + 'px)' : 'none';
+    p.classList.toggle('live', et > 0.9 && xt < 0.1);
+    
+    cards[i].forEach((c, j) => {
+      const k = S(clamp(e * 1.5 - j * 0.18));
+      c.style.opacity = 0.4 + 0.6 * k;
+      c.style.transform = 'scale(' + (0.95 + 0.05 * k) + ')';
+      glows[i][j].style.opacity = 1 - k;
+    });
+  });
+  
+  const di = Math.min(N - 1, Math.floor(clamp(m) * N));
+  $('#dots').classList.toggle('on', m > 0.02 && m < 0.985);
+  dots.forEach((d, j) => d.classList.toggle('a', j === di));
+  
+  $('#hint').classList.toggle('on', introDone && scrollY < innerHeight * 0.4);
+  
+  requestAnimationFrame(render);
+})();
+
+// ============================================================
+// UI INTERACTIONS
+// ============================================================
+
+// Close all popups
+const closeAll = () => {
+  ['wa', 'ai', 'menu'].forEach(k => $('#' + k).classList.remove('open'));
+};
+
+$$('[data-pop]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  const el = $('#' + b.dataset.pop);
+  const was = el.classList.contains('open');
+  closeAll();
+  if (!was) el.classList.add('open');
+}));
+
+$$('.x').forEach(x => x.addEventListener('click', closeAll));
+$$('.menu a:not([data-pop])').forEach(a => a.addEventListener('click', closeAll));
+document.addEventListener('click', e => {
+  if (!e.target.closest('.pop,.dock,.menu')) closeAll();
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAll();
+});
+
+$('#menubtn').addEventListener('click', e => {
+  e.stopPropagation();
+  closeAll();
+  $('#menu').classList.add('open');
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(
+  es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }),
+  { threshold: .15 }
+);
+
+$$('#more h2,#more p,.grid>*,.rows>a,.visit,footer').forEach((el, i) => {
+  el.classList.add('rv');
+  el.style.transitionDelay = (i % 3) * 90 + 'ms';
+  io.observe(el);
+});
+
+// ============================================================
+// PRODUCT MODAL
+// ============================================================
+function openProductModal(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+  
+  const modal = $('#productModal');
+  modal.innerHTML = `
+    <div class="modal-backdrop" onclick="closeProductModal()"></div>
+    <div class="modal-content">
+      <div class="modal-gallery">
+        <img class="main-image" src="${product.images[0]}" alt="${product.name}">
+        <div class="thumbnail-strip">
+          ${product.images.map((img, i) => 
+            `<img class="thumbnail ${i === 0 ? 'active' : ''}" src="${img}" alt="View ${i + 1}" onclick="switchImage(${i})">`
+          ).join('')}
+        </div>
+      </div>
+      <div class="modal-info">
+        <h2 class="product-title">${product.name}</h2>
+        <div class="product-price">UGX ${product.price.toLocaleString()}</div>
+        <p class="product-description">${product.description}</p>
+        <div class="product-options">
+          <select id="colorSelect">
+            <option>Select Color</option>
+            ${product.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
+          </select>
+          <select id="sizeSelect">
+            <option>Select Size</option>
+            ${product.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="quantity-control">
+          <button class="qty-minus" onclick="changeQty(-1)">−</button>
+          <input type="number" class="qty-input" id="qtyInput" value="1" min="1" readonly>
+          <button class="qty-plus" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn solid add-to-cart" onclick="addToCart()">Add to Cart</button>
+        <a class="btn" href="https://wa.me/256744899208?text=Hi!%20I'm%20interested%20in%3A%0A%0AProduct%3A%20${encodeURIComponent(product.name)}%0APrice%3A%20UGX%20${product.price.toLocaleString()}%0A%0APlease%20confirm%20availability." target="_blank">Order via WhatsApp</a>
+      </div>
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+    </div>
+  `;
+  
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProductModal() {
+  const modal = $('#productModal');
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { modal.innerHTML = ''; }, 400);
+}
+
+function changeQty(delta) {
+  const input = $('#qtyInput');
+  const val = parseInt(input.value) + delta;
+  if (val >= 1) input.value = val;
+}
+
+function addToCart() {
+  alert('Product added to cart! (Cart functionality coming soon)');
+}
+
+function switchImage(index) {
+  const modal = $('#productModal');
+  const imgs = modal.querySelectorAll('.thumbnail-strip img');
+  imgs.forEach((img, i) => img.classList.toggle('active', i === index));
+  modal.querySelector('.main-image').src = imgs[index].src;
+}
+
+// Product card click handler
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card[data-product]');
+  if (card && !e.target.closest('.btn')) {
+    e.preventDefault();
+    const productId = parseInt(card.dataset.product);
+    if (productId > 0) openProductModal(productId);
+  }
+});
+
+// ============================================================
+// SEARCH FUNCTIONALITY
+// ============================================================
+const searchInput = $('#searchInput');
+const searchBtn = $('#searchBtn');
+const searchDropdown = $('#searchDropdown');
+
+function fuzzyMatch(str, query) {
+  str = str.toLowerCase();
+  query = query.toLowerCase();
+  let si = 0;
+  for (let qi = 0; qi < query.length; qi++) {
+    si = str.indexOf(query[qi], si);
+    if (si === -1) return false;
+    si++;
+  }
+  return true;
+}
+
+function searchProducts(query) {
+  if (!query || query.length < 2) {
+    searchDropdown.classList.remove('open');
+    return;
+  }
+  
+  const q = query.toLowerCase().trim();
+  let results = [];
+  
+  // Exact/partial matches
+  results = PRODUCTS.filter(p => 
+    p.name.toLowerCase().includes(q) ||
+    p.keywords.some(k => k.includes(q)) ||
+    p.description.toLowerCase().includes(q)
+  );
+  
+  // Fuzzy matches if not enough results
+  if (results.length < 3) {
+    const fuzzy = PRODUCTS.filter(p => 
+      !results.includes(p) && (
+        fuzzyMatch(p.name, q) ||
+        p.keywords.some(k => fuzzyMatch(k, q))
+      )
+    );
+    results = [...results, ...fuzzy];
+  }
+  
+  results = results.slice(0, 6);
+  
+  if (results.length > 0) {
+    searchDropdown.innerHTML = results.map(p => `
+      <div class="search-result" onclick="openProductModal(${p.id}); searchDropdown.classList.remove('open');">
+        <b>${p.name}</b>
+        <span>UGX ${p.price.toLocaleString()} • ${p.category}</span>
+      </div>
+    `).join('') + `<div class="search-result" style="text-align:center;color:var(--sport-green);font-weight:600" onclick="searchDropdown.classList.remove('open')">View all results →</div>`;
+    searchDropdown.classList.add('open');
+  } else {
+    searchDropdown.innerHTML = '<div class="search-result"><span>No products found. Try a different search.</span></div>';
+    searchDropdown.classList.add('open');
+  }
+}
+
+searchInput.addEventListener('input', e => searchProducts(e.target.value));
+searchBtn.addEventListener('click', () => searchProducts(searchInput.value));
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchProducts(searchInput.value);
+  if (e.key === 'Escape') searchDropdown.classList.remove('open');
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-container')) {
+    searchDropdown.classList.remove('open');
+  }
+});
+
+// ============================================================
+// CHATBOT
+// ============================================================
+const chatResponses = {
+  'jersey': "We offer custom jerseys for soccer, basketball, and running. Bulk orders get discounts! What sport are you interested in?",
+  'custom': "Yes! We can add names, numbers, and logos to any jersey. Contact us on WhatsApp for a quote.",
+  'price': "Our jerseys start at UGX 45,000. Equipment ranges from UGX 25,000 to UGX 185,000. What are you looking for?",
+  'delivery': "Free delivery in Kampala on orders over UGX 100,000. We deliver nationwide via courier. What's your location?",
+  'hours': "We're open Monday-Saturday, 8:00 AM - 7:00 PM. Visit us at Arua Park Plaza, Ben Kiwanuka Street!",
+  'location': "Find us at Arua Park Plaza, Ben Kiwanuka Street, A2-144, Kampala. Need directions?",
+  'soccer': "We have balls, boots, shin guards, goalkeeper gloves & training equipment. What do you need?",
+  'basketball': "We stock official basketballs, shoes, uniforms & court accessories. Looking for anything specific?",
+  'running': "Running shoes, track spikes, athletic wear & training gear available. What size do you need?"
+};
+
+$('#send').addEventListener('click', () => {
+  const q = $('#q').value.trim();
+  if (!q) return;
+  
+  const msgs = $('#msgs');
+  msgs.innerHTML += '<div class="m me">' + q + '</div>';
+  $('#q').value = '';
+  
+  setTimeout(() => {
+    const qLower = q.toLowerCase();
+    let response = "I can help you with our products, prices, custom jerseys, delivery options, and store hours. What would you like to know?";
+    
+    for (let key in chatResponses) {
+      if (qLower.includes(key)) {
+        response = chatResponses[key];
+        break;
+      }
+    }
+    
+    msgs.innerHTML += '<div class="m">' + response + '</div>';
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 600);
+  
+  msgs.scrollTop = msgs.scrollHeight;
+});
+
+$('#q').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('#send').click();
+});
+
+// ============================================================
+// 3D SOCCER BALL ANIMATION
+// ============================================================
+function flySoccerBall() {
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  
+  const ball = $('#soccerBall');
+  const W = innerWidth;
+  const H = innerHeight;
+  const n = 14;
+  const kf = [];
+  
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const ee = t * t * (3 - 2 * t);
+    kf.push({
+      transform: 'translate(' + (W + 80 - t * (W + 340)) + 'px,' + 
+                 (H * (0.82 - 0.66 * ee) + Math.sin(t * 9) * 16) + 'px) ' +
+                 'rotate(' + (14 * (1 - t) + Math.cos(t * 9) * 3) + 'deg)',
+      opacity: t < 0.08 ? t / 0.08 : t > 0.94 ? (1 - t) / 0.06 : 1
+    });
+  }
+  
+  ball.style.display = 'block';
+  ball.animate(kf, { duration: 10000, easing: 'linear' }).onfinish = () => {
+    ball.style.display = 'none';
+  };
+}
+
+setTimeout(flySoccerBall, 7000);
+setInterval(flySoccerBall, 60000);
+
+// ============================================================
+// MODULE INTERACTIONS
+// ============================================================
+$('#modstage').addEventListener('click', e => {
+  const nx = e.target.closest('.nx');
+  if (nx) {
+    const x = nx.closest('.mod').querySelector('.strip');
+    x.scrollTo({
+      left: x.scrollLeft + x.clientWidth >= x.scrollWidth - 4 ? 0 : x.scrollLeft + x.clientWidth * 0.8,
+      behavior: 'smooth'
+    });
+    return;
+  }
+  
+  if (!e.target.closest('.skip')) return;
+  
+  const v = document.createElement('div');
+  v.style.cssText = 'position:fixed;inset:0;z-index:25;background:rgba(243,242,239,.92);backdrop-filter:blur(26px);opacity:0;transition:opacity .42s;pointer-events:auto';
+  document.body.appendChild(v);
+  setTimeout(() => { v.style.opacity = '1'; }, 10);
+  
+  setTimeout(() => {
+    $('#more').scrollIntoView();
+    setTimeout(() => {
+      v.style.opacity = '0';
+      setTimeout(() => v.remove(), 420);
+    }, 160);
+  }, 430);
+});
+
+console.log('🎯 VICTORY SPORTS HUB UG - Ready!');
+console.log('⚽ Products loaded:', PRODUCTS.length);
+console.log('🛍️ Modules loaded:', MODS.length);
+</script>
+</body>
+</html>
