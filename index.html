@@ -1140,95 +1140,289 @@ scrollTo(0, 0);
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 
-// Product Database
+// Product Database with Real Images
 const PRODUCTS = [
   {
     id: 1,
-    name: 'Nike Premier League Football',
+    name: 'Professional Soccer Ball - Match Quality',
     category: 'soccer',
     price: 89000,
-    description: 'Official match ball with premium construction',
-    keywords: ['ball', 'soccer', 'football', 'nike', 'premier'],
-    images: ['https://via.placeholder.com/400x400/2b8a3e/ffffff?text=Nike+Ball'],
-    colors: ['White/Blue', 'Yellow/Red'],
-    sizes: ['Size 5', 'Size 4', 'Size 3']
+    description: 'FIFA-approved match ball with premium synthetic leather. Perfect for professional matches and training. Size 5 regulation ball with excellent air retention.',
+    keywords: ['ball', 'soccer', 'football', 'match', 'fifa', 'training'],
+    images: [
+      'https://images.unsplash.com/photo-1614632537190-23e4b21570b6?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1511886929837-354d827aae26?w=800&h=800&fit=crop'
+    ],
+    colors: ['White/Black', 'White/Blue', 'Yellow/Green', 'Orange/Black'],
+    sizes: ['Size 5 (Adult)', 'Size 4 (Youth)', 'Size 3 (Kids)']
   },
   {
     id: 2,
-    name: 'Custom Soccer Jersey',
-    category: 'jerseys',
-    price: 65000,
-    description: 'Customize with your team name, player names & numbers',
-    keywords: ['jersey', 'shirt', 'soccer', 'custom', 'uniform'],
-    images: ['https://via.placeholder.com/400x400/1971c2/ffffff?text=Jersey'],
-    colors: ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'White'],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+    name: 'Mercurial Soccer Boots - Black/Gold',
+    category: 'soccer',
+    price: 285000,
+    description: 'High-performance soccer cleats with dynamic fit collar. Features innovative traction pattern for explosive acceleration. Premium synthetic upper for superior ball control.',
+    keywords: ['boots', 'cleats', 'soccer', 'mercurial', 'football', 'shoes', 'black', 'gold'],
+    images: [
+      'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1579338559194-a162d19bf842?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1628253747716-0c4f5c90fdda?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black/Gold', 'White/Gold', 'Black/Silver', 'Red/White'],
+    sizes: ['39', '40', '41', '42', '43', '44', '45', '46']
   },
   {
     id: 3,
-    name: 'Adidas Basketball',
-    category: 'basketball',
+    name: 'Professional Goalkeeper Gloves',
+    category: 'soccer',
     price: 95000,
-    description: 'Official size and weight for indoor/outdoor play',
-    keywords: ['basketball', 'ball', 'adidas', 'indoor', 'outdoor'],
-    images: ['https://via.placeholder.com/400x400/e8590c/ffffff?text=Basketball'],
-    colors: ['Orange/Black'],
-    sizes: ['Size 7', 'Size 6', 'Size 5']
+    description: 'Elite goalkeeper gloves with advanced grip foam. Extended wrist strap for superior support. 4mm professional-grade latex palm for maximum ball control.',
+    keywords: ['gloves', 'goalkeeper', 'goalie', 'soccer', 'protection', 'grip'],
+    images: [
+      'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black/Yellow', 'Green/Black', 'Blue/White', 'Red/Black'],
+    sizes: ['Size 7', 'Size 8', 'Size 9', 'Size 10', 'Size 11']
   },
   {
     id: 4,
-    name: 'Running Shoes - Pro Series',
-    category: 'running',
-    price: 185000,
-    description: 'Lightweight design with maximum cushioning',
-    keywords: ['shoes', 'running', 'sneakers', 'athletic'],
-    images: ['https://via.placeholder.com/400x400/2b8a3e/ffffff?text=Running+Shoes'],
-    colors: ['Black', 'White', 'Blue', 'Red'],
-    sizes: ['38', '39', '40', '41', '42', '43', '44', '45']
+    name: 'Premium Arsenal Home Jersey 2024',
+    category: 'jerseys',
+    price: 125000,
+    description: 'Official replica Arsenal home jersey. Moisture-wicking fabric with mesh ventilation. Can be customized with player names and numbers.',
+    keywords: ['jersey', 'arsenal', 'shirt', 'soccer', 'football', 'replica', 'premier league'],
+    images: [
+      'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1626838779030-00ee7c6c635f?w=800&h=800&fit=crop'
+    ],
+    colors: ['Red/White', 'Away Blue', 'Third Black'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
   },
   {
     id: 5,
-    name: 'Volleyball Official Match',
-    category: 'team-sports',
-    price: 72000,
-    description: 'FIVB approved match volleyball',
-    keywords: ['volleyball', 'ball', 'match', 'official'],
-    images: ['https://via.placeholder.com/400x400/ffd23f/000000?text=Volleyball'],
-    colors: ['Yellow/Blue', 'White/Red'],
-    sizes: ['Official Size']
+    name: 'Uganda National Team Jersey',
+    category: 'jerseys',
+    price: 95000,
+    description: 'Official Uganda Cranes national team jersey. Show your support for the national team! Premium breathable fabric with embroidered crest.',
+    keywords: ['jersey', 'uganda', 'cranes', 'national', 'team', 'soccer', 'football'],
+    images: [
+      'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1627568339548-18c9e49cf885?w=800&h=800&fit=crop'
+    ],
+    colors: ['Yellow/Black (Home)', 'White/Black (Away)'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL']
   },
   {
     id: 6,
-    name: 'Goalkeeper Gloves Pro',
-    category: 'soccer',
-    price: 78000,
-    description: 'Superior grip and protection for goalkeepers',
-    keywords: ['gloves', 'goalkeeper', 'soccer', 'protection'],
-    images: ['https://via.placeholder.com/400x400/0a0a0a/ffffff?text=GK+Gloves'],
-    colors: ['Black/Yellow', 'Green/White'],
-    sizes: ['7', '8', '9', '10', '11']
+    name: 'Custom Team Jersey - Design Your Own',
+    category: 'jerseys',
+    price: 65000,
+    description: 'Create your perfect team kit! Custom jerseys with your team name, player names, and numbers. Minimum order: 11 pieces. Bulk discounts available.',
+    keywords: ['jersey', 'custom', 'team', 'uniform', 'personalized', 'bulk'],
+    images: [
+      'https://images.unsplash.com/photo-1515965885361-f1e0095517ea?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1611537286911-c01bf2c8e94d?w=800&h=800&fit=crop'
+    ],
+    colors: ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'White', 'Orange', 'Purple'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL']
   },
   {
     id: 7,
-    name: 'Training Cones Set',
-    category: 'soccer',
-    price: 25000,
-    description: 'Set of 20 colorful training cones',
-    keywords: ['cones', 'training', 'practice', 'soccer'],
-    images: ['https://via.placeholder.com/400x400/e8590c/ffffff?text=Cones'],
-    colors: ['Multi-color'],
-    sizes: ['Standard']
+    name: 'Professional Basketball - Indoor/Outdoor',
+    category: 'basketball',
+    price: 115000,
+    description: 'Official size 7 basketball with deep channel design. Composite leather cover for superior grip. Suitable for both indoor court and outdoor play.',
+    keywords: ['basketball', 'ball', 'spalding', 'official', 'indoor', 'outdoor'],
+    images: [
+      'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?w=800&h=800&fit=crop'
+    ],
+    colors: ['Orange/Black'],
+    sizes: ['Size 7 (Men)', 'Size 6 (Women)', 'Size 5 (Youth)']
   },
   {
     id: 8,
-    name: 'Basketball Jersey Custom',
+    name: 'Basketball High-Top Sneakers',
+    category: 'basketball',
+    price: 245000,
+    description: 'Professional basketball shoes with ankle support. Responsive cushioning for explosive jumps. Durable rubber outsole with herringbone traction pattern.',
+    keywords: ['basketball', 'shoes', 'sneakers', 'high-top', 'jordan', 'nike'],
+    images: [
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black/White', 'Red/Black', 'Blue/White', 'All Black'],
+    sizes: ['39', '40', '41', '42', '43', '44', '45']
+  },
+  {
+    id: 9,
+    name: 'Professional Running Shoes - Marathon Series',
+    category: 'running',
+    price: 185000,
+    description: 'Lightweight marathon running shoes with responsive cushioning. Breathable mesh upper and carbon fiber plate for energy return. Perfect for long-distance running.',
+    keywords: ['running', 'shoes', 'marathon', 'athletic', 'nike', 'adidas', 'training'],
+    images: [
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black/White', 'Blue/Orange', 'Green/Yellow', 'All Black'],
+    sizes: ['38', '39', '40', '41', '42', '43', '44', '45', '46']
+  },
+  {
+    id: 10,
+    name: 'Shin Guards with Ankle Protection',
+    category: 'soccer',
+    price: 45000,
+    description: 'Professional shin guards with integrated ankle protection. Lightweight yet durable construction. Adjustable straps for secure fit during intense play.',
+    keywords: ['shin guards', 'protection', 'soccer', 'safety', 'ankle'],
+    images: [
+      'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black', 'White', 'Blue', 'Red', 'Yellow'],
+    sizes: ['Small (Youth)', 'Medium (Teen)', 'Large (Adult)']
+  },
+  {
+    id: 11,
+    name: 'Training Gym Gloves - Half Finger',
+    category: 'fitness',
+    price: 35000,
+    description: 'Durable gym gloves with padded palm protection. Half-finger design for better grip. Wrist wrap for support during heavy lifting.',
+    keywords: ['gloves', 'gym', 'fitness', 'training', 'weightlifting', 'workout'],
+    images: [
+      'https://images.unsplash.com/photo-1576678927484-cc907957c78a?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black', 'Red/Black', 'Blue/Black'],
+    sizes: ['Small', 'Medium', 'Large', 'XL']
+  },
+  {
+    id: 12,
+    name: 'Lifting Straps - Heavy Duty',
+    category: 'fitness',
+    price: 25000,
+    description: 'Professional lifting straps for deadlifts and rows. Reinforced stitching with padded wrist support. Non-slip cotton material.',
+    keywords: ['straps', 'lifting', 'gym', 'deadlift', 'training', 'weightlifting'],
+    images: [
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black', 'Red', 'Blue'],
+    sizes: ['One Size']
+  },
+  {
+    id: 13,
+    name: 'Official Volleyball - Competition Grade',
+    category: 'volleyball',
+    price: 85000,
+    description: 'FIVB approved volleyball for competitive play. Premium microfiber synthetic leather. Perfect weight and balance for indoor games.',
+    keywords: ['volleyball', 'ball', 'official', 'fivb', 'competition', 'indoor'],
+    images: [
+      'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&h=800&fit=crop'
+    ],
+    colors: ['Yellow/Blue', 'White/Red', 'Green/White'],
+    sizes: ['Official Size']
+  },
+  {
+    id: 14,
+    name: 'Training Cones Set (20 pieces)',
+    category: 'training',
+    price: 28000,
+    description: 'Complete set of 20 bright colored training cones. Stackable design for easy storage. Perfect for speed drills, agility training, and marking boundaries.',
+    keywords: ['cones', 'training', 'agility', 'drills', 'markers', 'soccer'],
+    images: [
+      'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&h=800&fit=crop'
+    ],
+    colors: ['Multi-color (Red/Yellow/Blue/Green)', 'All Orange', 'All Yellow'],
+    sizes: ['Standard (9 inches)']
+  },
+  {
+    id: 15,
+    name: 'Speed Ladder - Agility Training',
+    category: 'training',
+    price: 38000,
+    description: '15-rung agility ladder for footwork training. Durable flat rungs that won\'t tangle. Includes carry bag and ground stakes.',
+    keywords: ['ladder', 'agility', 'training', 'speed', 'footwork', 'soccer', 'fitness'],
+    images: [
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop'
+    ],
+    colors: ['Yellow/Black', 'Orange/Black', 'Red/Black'],
+    sizes: ['15 Rungs (20 feet)']
+  },
+  {
+    id: 16,
+    name: 'Premium Barcelona Jersey 2024',
     category: 'jerseys',
-    price: 55000,
-    description: 'Breathable fabric with custom printing available',
-    keywords: ['jersey', 'basketball', 'custom', 'uniform'],
-    images: ['https://via.placeholder.com/400x400/1971c2/ffffff?text=BB+Jersey'],
-    colors: ['Red', 'Blue', 'Black', 'White', 'Yellow'],
+    price: 135000,
+    description: 'Official FC Barcelona home jersey. Iconic Blaugrana stripes with modern design. Moisture-wicking fabric with mesh panels. Customization available.',
+    keywords: ['jersey', 'barcelona', 'barca', 'messi', 'soccer', 'football', 'la liga'],
+    images: [
+      'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1626838779030-00ee7c6c635f?w=800&h=800&fit=crop'
+    ],
+    colors: ['Blue/Red (Home)', 'Black/Gold (Away)', 'White/Pink (Third)'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL']
+  },
+  {
+    id: 17,
+    name: 'Chelsea FC Official Jersey',
+    category: 'jerseys',
+    price: 128000,
+    description: 'Official Chelsea Football Club jersey. Premium quality with club crest. Available in home and away colors. Add your favorite player\'s name!',
+    keywords: ['jersey', 'chelsea', 'blues', 'premier league', 'soccer', 'football'],
+    images: [
+      'https://images.unsplash.com/photo-1515965885361-f1e0095517ea?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1611537286911-c01bf2c8e94d?w=800&h=800&fit=crop'
+    ],
+    colors: ['Blue (Home)', 'Black (Away)', 'White (Third)'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+  },
+  {
+    id: 18,
+    name: 'Sports Water Bottle - 1L',
+    category: 'accessories',
+    price: 15000,
+    description: 'BPA-free sports water bottle with flip-top lid. Leak-proof design with measurement markers. Perfect for training and matches.',
+    keywords: ['water bottle', 'hydration', 'sports', 'training', 'gym'],
+    images: [
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=800&fit=crop'
+    ],
+    colors: ['Clear', 'Blue', 'Green', 'Red', 'Black'],
+    sizes: ['1 Liter']
+  },
+  {
+    id: 19,
+    name: 'Sports Backpack - 35L Capacity',
+    category: 'accessories',
+    price: 85000,
+    description: 'Large sports backpack with separate shoe compartment. Water-resistant material with multiple pockets. Padded shoulder straps for comfort.',
+    keywords: ['backpack', 'bag', 'sports', 'gym', 'training', 'storage'],
+    images: [
+      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black', 'Blue', 'Red', 'Black/Yellow'],
+    sizes: ['35L Capacity']
+  },
+  {
+    id: 20,
+    name: 'Compression Socks - Performance',
+    category: 'accessories',
+    price: 32000,
+    description: 'Athletic compression socks for improved circulation. Moisture-wicking fabric with arch support. Reduces muscle fatigue during intense activity.',
+    keywords: ['socks', 'compression', 'athletic', 'running', 'soccer', 'recovery'],
+    images: [
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=800&fit=crop'
+    ],
+    colors: ['Black', 'White', 'Blue', 'Red', 'Green'],
+    sizes: ['S (EU 36-39)', 'M (EU 40-43)', 'L (EU 44-47)']
   }
 ];
 
@@ -1247,80 +1441,91 @@ const icon = t => '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="curre
 // Module Configuration
 const MODS = [
   {
-    t: 'Featured Products',
+    t: 'Featured Products ⭐',
     href: '#/products',
     a: 'View All Products',
     c: [
-      ['Nike Premier League Football', 'Premium match ball - UGX 89,000', 0, '#', 1],
-      ['Custom Soccer Jersey', 'Your team, your design - UGX 65,000', 0, '#', 2],
-      ['Adidas Basketball', 'Official size & weight - UGX 95,000', 0, '#', 3],
-      ['Running Shoes Pro', 'Maximum comfort - UGX 185,000', 0, '#', 4]
+      ['Professional Soccer Ball', 'FIFA approved - UGX 89,000', 0, '#', 1],
+      ['Mercurial Boots Black/Gold', 'Pro performance - UGX 285,000', 0, '#', 2],
+      ['Uganda National Jersey', 'Support the Cranes - UGX 95,000', 0, '#', 5],
+      ['Basketball High-Tops', 'Elite footwear - UGX 245,000', 0, '#', 8]
     ]
   },
   {
-    t: 'Custom Jerseys',
+    t: 'Custom Team Jerseys 👕',
     href: '#/custom-jerseys',
     a: 'Design Your Jersey',
     c: [
-      ['Soccer Team Kit', 'Full customization available', 0, '#', 2],
-      ['Basketball Uniforms', 'Premium breathable fabric', 0, '#', 8],
-      ['Running Singlets', 'Lightweight performance wear', 0, '#', 2],
-      ['Training Wear', 'Comfortable team apparel', 0, '#', 2]
+      ['Arsenal Home Jersey', 'Official replica - UGX 125,000', 0, '#', 4],
+      ['Uganda Cranes Kit', 'National pride - UGX 95,000', 0, '#', 5],
+      ['Custom Team Design', 'Your colors, your logo - UGX 65,000', 0, '#', 6],
+      ['Barcelona Jersey', 'Iconic Blaugrana - UGX 135,000', 0, '#', 16]
     ]
   },
   {
-    t: 'Soccer Equipment',
+    t: 'Soccer Equipment ⚽',
     href: '#/category/soccer',
     a: 'Browse Soccer Gear',
     c: [
-      ['Match Footballs', 'FIFA approved quality', 0, '#', 1],
-      ['Goalkeeper Gloves', 'Superior grip & protection', 0, '#', 6],
-      ['Training Cones', 'Complete training sets', 0, '#', 7],
-      ['Shin Guards', 'Safety first on the field', 0, '#', 1]
+      ['Professional Soccer Ball', 'Match quality - UGX 89,000', 0, '#', 1],
+      ['Mercurial Soccer Boots', 'Black/Gold design - UGX 285,000', 0, '#', 2],
+      ['Goalkeeper Gloves Pro', 'Elite grip - UGX 95,000', 0, '#', 3],
+      ['Shin Guards Set', 'Ankle protection - UGX 45,000', 0, '#', 10]
     ]
   },
   {
-    t: 'Basketball Gear',
+    t: 'Basketball Gear 🏀',
     href: '#/category/basketball',
     a: 'Shop Basketball',
     c: [
-      ['Official Basketballs', 'Indoor & outdoor play', 0, '#', 3],
-      ['Basketball Shoes', 'Pro performance footwear', 0, '#', 4],
-      ['Team Jerseys', 'Custom team designs', 0, '#', 8],
-      ['Training Equipment', 'Improve your game', 0, '#', 3]
+      ['Professional Basketball', 'Indoor/Outdoor - UGX 115,000', 0, '#', 7],
+      ['Basketball High-Tops', 'Pro sneakers - UGX 245,000', 0, '#', 8],
+      ['Chelsea FC Jersey', 'Premier League - UGX 128,000', 0, '#', 17],
+      ['Sports Backpack 35L', 'Gear storage - UGX 85,000', 0, '#', 19]
     ]
   },
   {
-    t: 'Team Sports',
-    href: '#/category/team-sports',
+    t: 'Training Equipment 🏃',
+    href: '#/category/training',
     a: 'Explore More',
     c: [
-      ['Volleyball Equipment', 'FIVB approved gear', 0, '#', 5],
-      ['Handball Gear', 'Complete team packages', 0, '#', 5],
-      ['Netball Equipment', 'Quality sports gear', 0, '#', 5],
-      ['Team Packages', 'Bulk order discounts', 0, '#', 2]
+      ['Training Cones Set', '20 pieces - UGX 28,000', 0, '#', 14],
+      ['Speed Agility Ladder', '15 rungs - UGX 38,000', 0, '#', 15],
+      ['Marathon Running Shoes', 'Long distance - UGX 185,000', 0, '#', 9],
+      ['Compression Socks', 'Performance - UGX 32,000', 0, '#', 20]
     ]
   },
   {
-    t: 'Customer Reviews',
+    t: 'Accessories & Fitness 💪',
+    href: '#/category/accessories',
+    a: 'View All',
+    c: [
+      ['Gym Gloves Half-Finger', 'Weightlifting - UGX 35,000', 0, '#', 11],
+      ['Heavy Duty Lifting Straps', 'Deadlift support - UGX 25,000', 0, '#', 12],
+      ['Sports Water Bottle 1L', 'BPA-free - UGX 15,000', 0, '#', 18],
+      ['Sports Backpack', '35L capacity - UGX 85,000', 0, '#', 19]
+    ]
+  },
+  {
+    t: 'Customer Reviews ⭐',
     href: '#/testimonials',
     a: 'More Reviews',
     c: [
-      ['⭐⭐⭐⭐⭐', '"Best sports shop in Kampala! Quality gear." - John M.', 1],
-      ['⭐⭐⭐⭐⭐', '"Custom jerseys turned out amazing. Highly recommend!" - Sarah K.', 1],
-      ['⭐⭐⭐⭐⭐', '"Great prices and excellent customer service." - David O.', 1],
-      ['⭐⭐⭐⭐⭐', '"Fast delivery and authentic products." - Mary A.', 1]
+      ['⭐⭐⭐⭐⭐', '"Best sports shop in Kampala! Quality is unmatched." - John Mukasa', 1],
+      ['⭐⭐⭐⭐⭐', '"Got my team jerseys here. Perfect customization!" - Sarah Namukasa', 1],
+      ['⭐⭐⭐⭐⭐', '"Great prices and fast delivery. Very professional." - David Ochieng', 1],
+      ['⭐⭐⭐⭐⭐', '"Authentic products, excellent service. Highly recommend!" - Mary Atim', 1]
     ]
   },
   {
-    t: 'Special Offers',
+    t: 'Special Offers 🎁',
     href: '#/promotions',
     a: 'View All Deals',
     c: [
-      ['Buy 10 Get 1 Free', 'On custom team jerseys', 0, '#', 2],
-      ['Free Delivery', 'Orders over UGX 100,000', 0, '#', 4],
-      ['Student Discount', '10% off with valid ID', 0, '#', 4],
-      ['Bulk Orders', 'Special pricing for teams', 0, '#', 2]
+      ['Team Jersey Deals', 'Buy 11, get 1 free!', 0, '#', 6],
+      ['Free Delivery Kampala', 'Orders over UGX 100,000', 0, '#', 1],
+      ['Student Discounts', '10% off with valid student ID', 0, '#', 9],
+      ['Bulk Team Orders', 'Special pricing for schools & clubs', 0, '#', 6]
     ]
   }
 ];
